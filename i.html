@@ -1,0 +1,177 @@
+<!DOCTYPE html>
+<html lang="or">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Happy New Year 2027 - Entry Pass</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            background: radial-gradient(circle at top, #1a1a2e, #0f0f1a, #000000);
+            color: #ffffff;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+            margin: 0;
+            padding: 15px;
+            box-sizing: border-box;
+        }
+        .form-container {
+            background: rgba(255, 255, 255, 0.05);
+            backdrop-filter: blur(10px);
+            border: 1px solid rgba(255, 215, 0, 0.3);
+            padding: 30px;
+            border-radius: 15px;
+            box-shadow: 0 8px 32px rgba(255, 215, 0, 0.15);
+            width: 100%;
+            max-width: 380px;
+        }
+        .header-text {
+            text-align: center;
+            margin-bottom: 25px;
+        }
+        .header-text h1 {
+            margin: 0;
+            font-size: 24px;
+            color: #ffd700;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+        .header-text p {
+            margin: 5px 0 0;
+            font-size: 13px;
+            color: #cccccc;
+        }
+        .input-group {
+            margin-bottom: 15px;
+        }
+        label {
+            display: block;
+            margin-bottom: 6px;
+            color: #ffd700;
+            font-size: 14px;
+            font-weight: 600;
+        }
+        input, select {
+            width: 100%;
+            padding: 11px;
+            background-color: rgba(0, 0, 0, 0.6);
+            border: 1px solid rgba(255, 215, 0, 0.4);
+            border-radius: 8px;
+            color: #ffffff;
+            box-sizing: border-box;
+            font-size: 14px;
+            outline: none;
+        }
+        input:focus, select:focus {
+            border-color: #ffd700;
+        }
+        select option {
+            background-color: #1a1a2e;
+            color: #ffffff;
+        }
+        button {
+            width: 100%;
+            padding: 12px;
+            background: linear-gradient(45deg, #ffd700, #ff8c00);
+            color: #000000;
+            border: none;
+            border-radius: 8px;
+            font-size: 16px;
+            font-weight: 700;
+            cursor: pointer;
+            margin-top: 10px;
+        }
+        #result {
+            margin-top: 15px;
+            text-align: center;
+            font-size: 14px;
+            font-weight: 600;
+        }
+    </style>
+</head>
+<body>
+
+<div class="form-container">
+    <div class="header-text">
+        <h1>✨ Happy New Year 2027 ✨</h1>
+        <p>ସେଲିବ୍ରେସନ୍‌ରେ ଯୋଗଦେବା ପାଇଁ ଆପଣଙ୍କ ତଥ୍ୟ ଦିଅନ୍ତୁ</p>
+    </div>
+
+    <form id="newYearForm">
+        <!-- ଆପଣଙ୍କର Web3Forms Access Key ଯୋଡ଼ାଯାଇଛି -->
+        <input type="hidden" name="access_key" value="65654944-a4e8-4cdf-a0c2-e97ce0e93819">
+        <input type="hidden" name="subject" value="New Year 2027 Registration">
+
+        <div class="input-group">
+            <label for="name">ନାମ (Full Name):</label>
+            <input type="text" id="name" name="name" placeholder="ଆପଣଙ୍କ ନାମ ଲେଖନ୍ତୁ" required>
+        </div>
+
+        <div class="input-group">
+            <label for="phone">ଫୋନ୍ ନମ୍ବର (Phone Number):</label>
+            <input type="tel" id="phone" name="phone" placeholder="10 ଅଙ୍କ ବିଶିଷ୍ଟ ନମ୍ବର" pattern="[0-9]{10}" required>
+        </div>
+
+        <div class="input-group">
+            <label for="age">ବୟସ (Age):</label>
+            <input type="number" id="age" name="age" placeholder="ଆପଣଙ୍କ ବୟସ" min="1" max="120" required>
+        </div>
+
+        <div class="input-group">
+            <label for="gender">ଲିଙ୍ଗ (Gender):</label>
+            <select id="gender" name="gender" required>
+                <option value="">ବାଛନ୍ତୁ (Select)</option>
+                <option value="Male">ପୁରୁଷ (Male)</option>
+                <option value="Female">ମହିଳା (Female)</option>
+                <option value="Other">ଅନ୍ୟାନ୍ୟ (Other)</option>
+            </select>
+        </div>
+
+        <button type="submit">🎉 2027 ରେ ପ୍ରବେଶ କରନ୍ତୁ (Login)</button>
+    </form>
+    <div id="result"></div>
+</div>
+
+<script>
+    const form = document.getElementById('newYearForm');
+    const result = document.getElementById('result');
+
+    form.addEventListener('submit', function(e) {
+        e.preventDefault();
+        result.style.color = "#ffd700";
+        result.innerHTML = "⏳ ତଥ୍ୟ ପଠାଯାଉଛି, ଅପେକ୍ଷା କରନ୍ତୁ...";
+
+        const formData = new FormData(form);
+        const object = Object.fromEntries(formData);
+        const json = JSON.stringify(object);
+
+        fetch('https://api.web3forms.com/submit', {
+            method: 'POST',
+            headers: {
+                'Content-Type': 'application/json',
+                'Accept': 'application/json'
+            },
+            body: json
+        })
+        .then(async (response) => {
+            let jsonResponse = await response.json();
+            if (response.status == 200) {
+                result.style.color = "#00ff88";
+                result.innerHTML = "🎊 ସ୍ୱାଗତମ୍ 2027! ଆପଣଙ୍କ ତଥ୍ୟ ସଫଳତାର ସହ ପଠାଯାଇଛି।";
+                form.reset();
+            } else {
+                result.style.color = "#ff4d4d";
+                result.innerHTML = jsonResponse.message;
+            }
+        })
+        .catch(error => {
+            result.style.color = "#ff4d4d";
+            result.innerHTML = "❌ କିଛି ତ୍ରୁଟି ଘଟିଛି! ଇଣ୍ଟରନେଟ୍ ଯାଞ୍ଚ କରି ପୁଣି ଚେଷ୍ଟା କରନ୍ତୁ।";
+        });
+    });
+</script>
+
+</body>
+</html>
